@@ -1,0 +1,24 @@
+{
+  "name": "BuildEstimate Nigeria",
+  "short_name": "BuildEstimate",
+  "description": "Professional Building Materials Quantity Estimator for Nigerian construction projects",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a5f2a",
+  "theme_color": "#1a5f2a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/1a5f2a/ffffff?text=BE",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/1a5f2a/ffffff?text=BE",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"],
+  "lang": "en-NG"
+}

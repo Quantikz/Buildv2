@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Building Materials Quantity Estimator for Nigerian construction projects using local standards.">
+    <meta name="theme-color" content="#1a5f2a">
+    <link rel="manifest" href="manifest.json">
+    <title>BuildEstimate Nigeria - Professional Building Materials Estimator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Additional Libraries for Professional Reports & Charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- PDF.js for Drawing-Based Takeoff Feature -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-building"></i>
+                <span>BuildEstimate</span>
+                <small>Nigeria</small>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" class="nav-btn" onclick="startNewProject()">Start New Project</a>
+            </div>
+            <div class="nav-mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Professional Building Materials Estimator</h1>
+            <p>Get accurate quantity estimates for your construction projects using Nigerian building standards. Toggle items, customize specifications, and generate professional reports instantly.</p>
+            <div class="hero-badges">
+                <span><i class="fas fa-check-circle"></i> Nigerian Standards</span>
+                <span><i class="fas fa-check-circle"></i> 200+ Materials</span>
+                <span><i class="fas fa-check-circle"></i> Instant Reports</span>
+            </div>
+            <button class="hero-btn" onclick="startNewProject()">
+                <i class="fas fa-calculator"></i> Start Your Estimate
+            </button>
+            <p class="hero-price">₦1,000 per project</p>
+        </div>
+        <div class="hero-image">
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Sample Report</span>
+                </div>
+                <div class="hero-card-body">
+                    <div class="sample-line">
+                        <span>9" Sandcrete Blocks</span>
+                        <strong>2,850 pieces</strong>
+                    </div>
+                    <div class="sample-line">
+                        <span>Cement (50kg)</span>
+                        <strong>142 bags</strong>
+                    </div>
+                    <div class="sample-line">
+                        <span>Sharp Sand</span>
+                        <strong>18 tonnes</strong>
+                    </div>
+                    <div class="sample-line">
+                        <span>Reinforcement Y12</span>
+                        <strong>186 lengths</strong>
+                    </div>
+                    <div class="sample-line total">
+                        <span>Grand Total</span>
+                        <strong>₦8,450,000</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Application -->
+    <main id="app" class="app-container">
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Project Setup</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Select Items</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Review & Pay</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Project Setup -->
+        <div id="step-1" class="step-content active">
+            <div class="step-header">
+                <h2><i class="fas fa-project-diagram"></i> Project Setup</h2>
+                <p>Enter your project details to get started</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Project Name *</label>
+                    <input type="text" id="projectName" placeholder="e.g., Johnson Family Home">
+                </div>
+                <div class="form-group">
+                    <label>Customer Email *</label>
+                    <input type="email" id="customerEmail" placeholder="e.g., client@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Building Type *</label>
+                    <select id="buildingType">
+                        <option value="">Select building type</option>
+                        <option value="bungalow">Bungalow</option>
+                        <option value="duplex">Duplex</option>
+                        <option value="maisonette">Maisonette</option>
+                        <option value="block-of-flats">Block of Flats</option>
+                        <option value="fence">Fence</option>
+                        <option value="gate-house">Gate House</option>
+                        <option value="shop">Shop/Commercial</option>
+                        <option value="warehouse">Warehouse</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Number of Units/Floors</label>
+                    <input type="number" id="numUnits" value="1" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Location (State/City) *</label>
+                    <select id="location">
+                        <option value="">Select location</option>
+                        <option value="lagos">Lagos</option>
+                        <option value="abuja">Abuja</option>
+                        <option value="port-harcourt">Port Harcourt</option>
+                        <option value="ibadan">Ibadan</option>
+                        <option value="kano">Kano</option>
+                        <option value="benin-city">Benin City</option>
+                        <option value="enugu">Enugu</option>
+                        <option value="kaduna">Kaduna</option>
+                        <option value="owerri">Owerri</option>
+                        <option value="uyo">Uyo</option>
+                        <option value="jos">Jos</option>
+                        <option value="akure">Akure</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <small style="color: #666; display: block; margin-top: 0.25rem;">Choose the Nigerian city or state where the project is located.</small>
+                </div>
+                <div class="form-group">
+                    <label>Plot Length (meters) *</label>
+                    <input type="number" id="plotLength" placeholder="e.g., 30">
+                </div>
+                <div class="form-group">
+                    <label>Plot Width (meters) *</label>
+                    <input type="number" id="plotWidth" placeholder="e.g., 15">
+                </div>
+                <div class="form-group">
+                    <label>Building Length (meters) *</label>
+                    <input type="number" id="buildLength" placeholder="e.g., 12">
+                </div>
+                <div class="form-group">
+                    <label>Building Width (meters) *</label>
+                    <input type="number" id="buildWidth" placeholder="e.g., 10">
+                </div>
+                <div class="form-group">
+                    <label>Floor-to-Floor Height (m)</label>
+                    <input type="number" id="floorHeight" value="3" min="2.4" max="4.5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Number of Bedrooms</label>
+                    <input type="number" id="numBedrooms" value="3" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Number of Bathrooms</label>
+                    <input type="number" id="numBathrooms" value="3" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Number of Kitchens</label>
+                    <input type="number" id="numKitchens" value="1" min="1">
+                </div>
+
+                <!-- Openings Schedule for Greater Accuracy -->
+                <div class="form-group full-width" style="background: #f8faf8; padding: 1rem; border-radius: 8px; border: 1px solid #d4e8d4; margin-top: 0.5rem;">
+                    <label style="font-weight: 700; color: #1a5f2a; display: block; margin-bottom: 0.5rem;">
+                        <i class="fas fa-door-open"></i> Openings Schedule <span style="font-size: 0.8rem; font-weight: 400; color: #666;">(for more accurate estimate)</span>
+                    </label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;">
+                        <div>
+                            <label style="font-size: 0.85rem;">External Security Doors</label>
+                            <input type="number" id="numExternalDoors" value="" placeholder="Auto" min="0">
+                            <small style="color: #888;">Default: based on units</small>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Internal Doors</label>
+                            <input type="number" id="numInternalDoors" value="" placeholder="Auto" min="0">
+                            <small style="color: #888;">Default: bedrooms + baths</small>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Total Windows</label>
+                            <input type="number" id="numWindows" value="" placeholder="Auto" min="0">
+                            <small style="color: #888;">Default: based on design</small>
+                        </div>
+                    </div>
+                    <small style="color: #1a5f2a; display: block; margin-top: 0.4rem;">Leave blank to use smart auto-calculation. Fill for higher accuracy.</small>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Soil Type</label>
+                    <select id="soilType">
+                        <option value="lateritic">Lateritic (Most Common)</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="clay">Clay</option>
+                        <option value="rocky">Rocky</option>
+                        <option value="swampy">Swampy</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Budget Tier (Reference Only)</label>
+                    <select id="budgetTier">
+                        <option value="economy">Economy</option>
+                        <option value="standard" selected>Standard</option>
+                        <option value="premium">Premium</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-next" onclick="goToStep(2)">
+                    Continue to Item Selection <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Select Items -->
+        <div id="step-2" class="step-content">
+            <div class="step-header">
+                <h2><i class="fas fa-list-check"></i> Select Building Items</h2>
+                <p>Toggle ON/OFF each item you want in your estimate. Default selections are based on your building type.</p>
+                <div class="toggle-actions">
+                    <button class="btn-sm" onclick="selectAll()">Select All</button>
+                    <button class="btn-sm" onclick="deselectAll()">Deselect All</button>
+                    <button class="btn-sm" onclick="resetDefaults()">Reset Defaults</button>
+                    <button class="btn-sm" onclick="openTakeoffModal()" style="background: #1a5f2a; color: white; border: none;">
+                        <i class="fas fa-drafting-compass"></i> Drawing Takeoff (Beta)
+                    </button>
+                </div>
+            </div>
+
+            <div class="items-container">
+                <!-- Substructure -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-dungeon"></i> Substructure (Foundation)</h3>
+                        <span class="category-count">0/11 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="site-clearing">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Site Clearing</span>
+                                <span class="item-desc">Manual or machine clearing of vegetation</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="setting-out">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Setting Out</span>
+                                <span class="item-desc">Profiles, pegs, lines for building alignment</span>
+                            </div>
+                            <span class="item-unit">lump sum</span>
+                        </div>
+                        <div class="item-row" data-item="excavation">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Excavation</span>
+                                <span class="item-desc">Trenches and foundation pads</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="blinding">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Blinding Concrete</span>
+                                <span class="item-desc">50-75mm thick, 1:3:6 mix</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="foundation-concrete">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Foundation Concrete</span>
+                                <span class="item-desc">Strip, pad, or raft foundation</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="foundation-reinforcement">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Foundation Reinforcement</span>
+                                <span class="item-desc">Y12, Y16, Y20 bars as specified</span>
+                            </div>
+                            <span class="item-unit">lengths/kg</span>
+                        </div>
+                        <div class="item-row" data-item="formwork">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Formwork</span>
+                                <span class="item-desc">Timber or steel for concrete works</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="dpc">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Damp Proof Course (DPC)</span>
+                                <span class="item-desc">2 courses engineering bricks or bitumen felt</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="hardcore">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Hardcore Filling</span>
+                                <span class="item-desc">Laterite or broken bricks</span>
+                            </div>
+                            <span class="item-unit">tonnes/m³</span>
+                        </div>
+                        <div class="item-row" data-item="oversite">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Oversite Concrete</span>
+                                <span class="item-desc">100-150mm thick, 1:3:6 mix</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="termite">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Termite Treatment</span>
+                                <span class="item-desc">Chemical barrier around foundation</span>
+                            </div>
+                            <span class="item-unit">litres/m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Superstructure -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-building"></i> Superstructure</h3>
+                        <span class="category-count">0/8 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="external-walls">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">External Walling (9" Blocks)</span>
+                                <span class="item-desc">450×225×225mm sandcrete blocks</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="internal-walls">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Internal Walling (6" Blocks)</span>
+                                <span class="item-desc">450×150×225mm sandcrete blocks</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="partition-walls">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Partition Walls (4" Blocks)</span>
+                                <span class="item-desc">450×100×225mm or stud walls</span>
+                            </div>
+                            <span class="item-unit">pieces/m²</span>
+                        </div>
+                        <div class="item-row" data-item="columns">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Column Concrete</span>
+                                <span class="item-desc">Reinforced structural columns</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="ring-beam">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Ring Beam</span>
+                                <span class="item-desc">Reinforced concrete ring beam</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="lintel">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Lintel</span>
+                                <span class="item-desc">Over openings, reinforced concrete</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="staircase">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Staircase</span>
+                                <span class="item-desc">Flight + landing, reinforced concrete</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="wall-plate">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wall Plate Timber</span>
+                                <span class="item-desc">4"×3" or 4"×4" hardwood</span>
+                            </div>
+                            <span class="item-unit">lengths</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roofing -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-home"></i> Roofing</h3>
+                        <span class="category-count">0/12 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="timber-truss">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Timber Truss</span>
+                                <span class="item-desc">King post, queen posts, rafters, struts</span>
+                            </div>
+                            <span class="item-unit">lengths</span>
+                        </div>
+                        <div class="item-row" data-item="steel-truss">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Steel Truss</span>
+                                <span class="item-desc">Angle iron truss system</span>
+                            </div>
+                            <span class="item-unit">kg/lengths</span>
+                        </div>
+                        <div class="item-row" data-item="purlins">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Purlins</span>
+                                <span class="item-desc">2"×3" or 2"×4" timber / angle iron</span>
+                            </div>
+                            <span class="item-unit">lengths</span>
+                        </div>
+                        <div class="item-row" data-item="aluminium-roofing">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Aluminium Roofing</span>
+                                <span class="item-desc">Long span, 0.45mm/0.55mm/0.70mm</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="stone-coated">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Stone-Coated Roofing</span>
+                                <span class="item-desc">Various profiles and colours</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="zinc-roofing">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Corrugated Zinc</span>
+                                <span class="item-desc">Standard 8ft/10ft/12ft sheets</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="ridge-caps">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Ridge Caps</span>
+                                <span class="item-desc">Matching roof material</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="roofing-nails">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Roofing Nails</span>
+                                <span class="item-desc">Clout nails, various gauges</span>
+                            </div>
+                            <span class="item-unit">kg</span>
+                        </div>
+                        <div class="item-row" data-item="ceiling-pvc">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">PVC Ceiling</span>
+                                <span class="item-desc">Standard panels</span>
+                            </div>
+                            <span class="item-unit">pieces/m²</span>
+                        </div>
+                        <div class="item-row" data-item="ceiling-pop">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">POP Ceiling</span>
+                                <span class="item-desc">Plaster of Paris design</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="ceiling-gypsum">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Gypsum Ceiling</span>
+                                <span class="item-desc">Board and frame system</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="fascia-board">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Fascia & Eaves Board</span>
+                                <span class="item-desc">1"×12" plank finish</span>
+                            </div>
+                            <span class="item-unit">lengths</span>
+                        </div>
+                        <div class="item-row" data-item="gutters-downpipes">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Gutters & Downpipes</span>
+                                <span class="item-desc">uPVC or Aluminium, 100-150mm, complete with brackets &amp; clips</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flooring -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-th-large"></i> Flooring</h3>
+                        <span class="category-count">0/10 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="concrete-bed">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Concrete Bed</span>
+                                <span class="item-desc">100-150mm thick, 1:3:6</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="screed">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Floor Screed</span>
+                                <span class="item-desc">25-50mm cement sand finish</span>
+                            </div>
+                            <span class="item-unit">m³</span>
+                        </div>
+                        <div class="item-row" data-item="floor-tiles">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Floor Tiles</span>
+                                <span class="item-desc">Ceramic/porcelain 40×40/50×50/60×60cm</span>
+                            </div>
+                            <span class="item-unit">pieces/m²</span>
+                        </div>
+                        <div class="item-row" data-item="tile-adhesive">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Tile Adhesive & Grout</span>
+                                <span class="item-desc">Cement-based or polymer</span>
+                            </div>
+                            <span class="item-unit">bags/kg</span>
+                        </div>
+                        <div class="item-row" data-item="skirting-tiles">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Skirting Tiles</span>
+                                <span class="item-desc">10cm high matching floor</span>
+                            </div>
+                            <span class="item-unit">pieces/m</span>
+                        </div>
+                        <div class="item-row" data-item="terrazzo">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Terrazzo Finish</span>
+                                <span class="item-desc">In-situ or precast</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="granite-flooring">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Granite Tiles</span>
+                                <span class="item-desc">60×60 or custom sizes</span>
+                            </div>
+                            <span class="item-unit">pieces/m²</span>
+                        </div>
+                        <div class="item-row" data-item="wooden-flooring">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wooden Flooring</span>
+                                <span class="item-desc">Parquet, laminate, hardwood</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="carpet">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Carpet</span>
+                                <span class="item-desc">Wall-to-wall or area</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="floor-sealant">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Floor Sealant</span>
+                                <span class="item-desc">For terrazzo, marble, wood</span>
+                            </div>
+                            <span class="item-unit">litres</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doors & Windows -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-door-open"></i> Doors & Windows</h3>
+                        <span class="category-count">0/12 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="external-doors">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">External Security Doors</span>
+                                <span class="item-desc">Steel/solid wood/aluminium</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="internal-doors">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Internal Doors</span>
+                                <span class="item-desc">Flush/panel/HDF 900×2100mm</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="door-frames">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Door Frames</span>
+                                <span class="item-desc">Hardwood/steel/aluminium</span>
+                            </div>
+                            <span class="item-unit">pieces/m</span>
+                        </div>
+                        <div class="item-row" data-item="door-ironmongery">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Door Ironmongery</span>
+                                <span class="item-desc">Hinges, locks, handles, closers</span>
+                            </div>
+                            <span class="item-unit">sets</span>
+                        </div>
+                        <div class="item-row" data-item="sliding-doors">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Sliding Doors</span>
+                                <span class="item-desc">Aluminium/UPVC/timber</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="aluminium-windows">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Aluminium Windows</span>
+                                <span class="item-desc">Casement/sliding, various sizes</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="louvre-windows">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Louvre Windows</span>
+                                <span class="item-desc">Glass blades + frame</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="window-sills">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Window Sills</span>
+                                <span class="item-desc">Concrete/marble/granite/timber</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="burglary-proof">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Burglary Proofing</span>
+                                <span class="item-desc">Steel grilles for all openings</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="mosquito-nets">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Mosquito Nets</span>
+                                <span class="item-desc">Fixed or sliding aluminium frame</span>
+                            </div>
+                            <span class="item-unit">pieces/m²</span>
+                        </div>
+                        <div class="item-row" data-item="curtain-rods">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Curtain Rods</span>
+                                <span class="item-desc">Steel/aluminium/wood</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="blinds">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Window Blinds</span>
+                                <span class="item-desc">Venetian/vertical/roller</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electrical -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-bolt"></i> Electrical Installations</h3>
+                        <span class="category-count">0/20 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="distribution-board">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Distribution Board</span>
+                                <span class="item-desc">4/8/12-way + RCD protection</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="circuit-breakers">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Circuit Breakers</span>
+                                <span class="item-desc">Various amperages</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="earth-rod">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Earthing System</span>
+                                <span class="item-desc">Copper-clad rod + earth cable</span>
+                            </div>
+                            <span class="item-unit">sets</span>
+                        </div>
+                        <div class="item-row" data-item="conduit-wiring">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Conduit & Wiring</span>
+                                <span class="item-desc">20mm/25mm PVC + all cables</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                        <div class="item-row" data-item="light-fittings">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Light Fittings</span>
+                                <span class="item-desc">Surface/recessed/pendant</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="led-bulbs">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">LED Bulbs</span>
+                                <span class="item-desc">5W/7W/9W/12W/15W</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="sockets-switches">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Sockets & Switches</span>
+                                <span class="item-desc">13A/5A/10A, various gangs</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="ceiling-fans">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Ceiling Fans</span>
+                                <span class="item-desc">3/4/5-blade, various sizes</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="ac-points">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">AC Power Points</span>
+                                <span class="item-desc">20A isolator + wiring</span>
+                            </div>
+                            <span class="item-unit">points</span>
+                        </div>
+                        <div class="item-row" data-item="ac-units">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Split AC Units</span>
+                                <span class="item-desc">1HP/1.5HP/2HP/2.5HP/3HP</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="chandeliers">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Chandeliers</span>
+                                <span class="item-desc">Crystal/modern/traditional</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="pendant-lights">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Pendant Lights</span>
+                                <span class="item-desc">Single/cluster/drum designs</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="wall-sconces">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wall Sconces</span>
+                                <span class="item-desc">Up/down/adjustable</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="track-lighting">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Track Lighting</span>
+                                <span class="item-desc">Rail + adjustable spotlights</span>
+                            </div>
+                            <span class="item-unit">sets</span>
+                        </div>
+                        <div class="item-row" data-item="smart-switches">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Smart Switches</span>
+                                <span class="item-desc">WiFi/Zigbee/Z-Wave</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="cctv">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">CCTV System</span>
+                                <span class="item-desc">Dome/bullet/PTZ + DVR/NVR</span>
+                            </div>
+                            <span class="item-unit">sets</span>
+                        </div>
+                        <div class="item-row" data-item="electric-fence">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Electric Fence</span>
+                                <span class="item-desc">Perimeter security system</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="gate-motor">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Gate Motor</span>
+                                <span class="item-desc">Sliding/swing automation</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="solar-system">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Solar Power System</span>
+                                <span class="item-desc">Panels + inverter + batteries</span>
+                            </div>
+                            <span class="item-unit">KVA sets</span>
+                        </div>
+                        <div class="item-row" data-item="smoke-detectors">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Smoke Detectors</span>
+                                <span class="item-desc">Battery/hardwired</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plumbing -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-faucet"></i> Plumbing & Sanitary</h3>
+                        <span class="category-count">0/18 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="water-tank">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Water Storage Tank</span>
+                                <span class="item-desc">Plastic/steel, 500L-5000L</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="tank-stand">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Tank Stand</span>
+                                <span class="item-desc">Steel or concrete platform</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="booster-pump">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Booster Pump</span>
+                                <span class="item-desc">0.5HP/1HP/1.5HP</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="borehole">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Borehole</span>
+                                <span class="item-desc">Drilling + casing + pump</span>
+                            </div>
+                            <span class="item-unit">lump sum</span>
+                        </div>
+                        <div class="item-row" data-item="overhead-pipe">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Overhead Water Piping</span>
+                                <span class="item-desc">PPR/galvanised iron/HDPE</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                        <div class="item-row" data-item="cold-water-pipe">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Cold Water Distribution</span>
+                                <span class="item-desc">PPR/PVC/copper piping</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                        <div class="item-row" data-item="hot-water-pipe">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Hot Water Piping</span>
+                                <span class="item-desc">PPR/copper</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                        <div class="item-row" data-item="waste-pipes">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Waste & Soil Pipes</span>
+                                <span class="item-desc">uPVC 32mm/50mm/110mm/160mm</span>
+                            </div>
+                            <span class="item-unit">meters</span>
+                        </div>
+                        <div class="item-row" data-item="pipe-fittings">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Pipe Fittings</span>
+                                <span class="item-desc">Elbows, tees, reducers, unions</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="valves">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Valves & Controls</span>
+                                <span class="item-desc">Gate/check/ball/float valves</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="wc-suites">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">WC Suites</span>
+                                <span class="item-desc">Close-coupled/wall-hung/back-to-wall</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="wash-basins">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wash Hand Basins</span>
+                                <span class="item-desc">Pedestal/wall-hung/countertop</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="showers">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Shower Sets</span>
+                                <span class="item-desc">Exposed/concealed/thermostatic</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="baths">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Bathtubs</span>
+                                <span class="item-desc">Built-in/freestanding/corner</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="kitchen-sink">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Kitchen Sink</span>
+                                <span class="item-desc">Single/double/1.5 bowl</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="water-heater">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Water Heater</span>
+                                <span class="item-desc">Instant/storage, electric/gas/solar</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="septic-tank">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Septic Tank</span>
+                                <span class="item-desc">3-chamber, concrete or plastic</span>
+                            </div>
+                            <span class="item-unit">units</span>
+                        </div>
+                        <div class="item-row" data-item="soakaway">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Soakaway Pit</span>
+                                <span class="item-desc">3-chamber, sized by users</span>
+                            </div>
+                            <span class="item-unit">units</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kitchen -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-utensils"></i> Kitchen Fittings</h3>
+                        <span class="category-count">0/12 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="kitchen-cabinets">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Kitchen Cabinets</span>
+                                <span class="item-desc">Base + wall units, MDF/HDF/wood</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="worktop">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Worktop</span>
+                                <span class="item-desc">Granite/quartz/marble/laminate</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="backsplash">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Backsplash</span>
+                                <span class="item-desc">Tiles/glass/stainless steel</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="range-cooker">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Range Cooker</span>
+                                <span class="item-desc">Gas/electric/dual fuel</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="built-in-oven">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Built-in Oven</span>
+                                <span class="item-desc">Electric/gas</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="built-in-hob">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Built-in Hob</span>
+                                <span class="item-desc">Gas/induction/ceramic</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="extractor-hood">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Extractor Hood</span>
+                                <span class="item-desc">Chimney/island/integrated</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="microwave">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Microwave</span>
+                                <span class="item-desc">Freestanding/built-in</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="refrigerator">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Refrigerator</span>
+                                <span class="item-desc">Single/double/side-by-side</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="dishwasher">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Dishwasher</span>
+                                <span class="item-desc">Freestanding/integrated</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="kitchen-island">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Kitchen Island</span>
+                                <span class="item-desc">Freestanding/fixed with storage</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="breakfast-bar">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Breakfast Bar</span>
+                                <span class="item-desc">Counter + overhang seating</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finishes -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-paint-roller"></i> Finishes & Decor</h3>
+                        <span class="category-count">0/15 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="external-rendering">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">External Rendering</span>
+                                <span class="item-desc">Cement-sand/acrylic/textured</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="internal-plastering">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Internal Plastering</span>
+                                <span class="item-desc">Cement-sand/gypsum finish</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="emulsion-paint">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Emulsion Paint</span>
+                                <span class="item-desc">Matt/silk/eggshell, various colours</span>
+                            </div>
+                            <span class="item-unit">litres</span>
+                        </div>
+                        <div class="item-row" data-item="gloss-paint">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Gloss Paint</span>
+                                <span class="item-desc">Oil/water-based for wood/metal</span>
+                            </div>
+                            <span class="item-unit">litres</span>
+                        </div>
+                        <div class="item-row" data-item="textured-paint">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Textured Paint</span>
+                                <span class="item-desc">Exterior/feature walls</span>
+                            </div>
+                            <span class="item-unit">litres</span>
+                        </div>
+                        <div class="item-row" data-item="wallpaper">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wallpaper</span>
+                                <span class="item-desc">Vinyl/fabric/textured</span>
+                            </div>
+                            <span class="item-unit">m²/rolls</span>
+                        </div>
+                        <div class="item-row" data-item="wall-panelling">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Wall Panelling</span>
+                                <span class="item-desc">MDF/wood/PVC</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="cornice-coving">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Cornice/Coving</span>
+                                <span class="item-desc">Plaster/polystyrene/PVC</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="skirting-boards">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Skirting Boards</span>
+                                <span class="item-desc">4"/6"/8" timber/MDF/PVC</span>
+                            </div>
+                            <span class="item-unit">lengths</span>
+                        </div>
+                        <div class="item-row" data-item="dado-rails">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Dado Rails</span>
+                                <span class="item-desc">Decorative mid-wall</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="picture-rails">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Picture Rails</span>
+                                <span class="item-desc">For hanging</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="mirrors">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Mirrors</span>
+                                <span class="item-desc">Framed/frameless/bevelled</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="curtains">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Curtains</span>
+                                <span class="item-desc">Ready-made/bespoke</span>
+                            </div>
+                            <span class="item-unit">pairs/m²</span>
+                        </div>
+                        <div class="item-row" data-item="rugs">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Rugs/Carpets</span>
+                                <span class="item-desc">Area/runner/wall-to-wall</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="artificial-plants">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Artificial Plants</span>
+                                <span class="item-desc">Where maintenance is issue</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Works -->
+                <div class="category-card">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <i class="fas fa-chevron-down"></i>
+                        <h3><i class="fas fa-tree"></i> External Works</h3>
+                        <span class="category-count">0/15 selected</span>
+                    </div>
+                    <div class="category-items">
+                        <div class="item-row" data-item="perimeter-fence">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Perimeter Fence</span>
+                                <span class="item-desc">Block wall/chain link/palisade</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="fence-columns">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Fence Columns</span>
+                                <span class="item-desc">Reinforced concrete</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="fence-coping">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Fence Coping</span>
+                                <span class="item-desc">Concrete/tile/stone</span>
+                            </div>
+                            <span class="item-unit">m</span>
+                        </div>
+                        <div class="item-row" data-item="gate-vehicle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Vehicle Gate</span>
+                                <span class="item-desc">Sliding/swing/roller shutter</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="gate-pedestrian">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Pedestrian Gate</span>
+                                <span class="item-desc">Steel/aluminium/wood</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="external-paving">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">External Paving</span>
+                                <span class="item-desc">Interlock/concrete/stone</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="driveway">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Driveway</span>
+                                <span class="item-desc">Concrete/asphalt/pavers</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="carport">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Carport</span>
+                                <span class="item-desc">Steel/timber/aluminium</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="garage">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Garage</span>
+                                <span class="item-desc">Attached/detached, single/double</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="balcony-terrace">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Balcony/Terrace</span>
+                                <span class="item-desc">Tiled/decked/stone</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="external-lighting">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">External Lighting</span>
+                                <span class="item-desc">Bollard/wall/post</span>
+                            </div>
+                            <span class="item-unit">pieces</span>
+                        </div>
+                        <div class="item-row" data-item="swimming-pool">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Swimming Pool</span>
+                                <span class="item-desc">Concrete/fibreglass/liner</span>
+                            </div>
+                            <span class="item-unit">m³/lump sum</span>
+                        </div>
+                        <div class="item-row" data-item="gazebo">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Gazebo/Pergola</span>
+                                <span class="item-desc">Timber/steel/aluminium</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="lawn">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Lawn/Turf</span>
+                                <span class="item-desc">Natural/artificial</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                        <div class="item-row" data-item="generator-house">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div class="item-info">
+                                <span class="item-name">Generator House</span>
+                                <span class="item-desc">Soundproof enclosure</span>
+                            </div>
+                            <span class="item-unit">m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-prev" onclick="goToStep(1)">
+                    <i class="fas fa-arrow-left"></i> Back to Project Setup
+                </button>
+                <button class="btn-next" onclick="goToStep(3)">
+                    Review & Generate Report <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Review & Pay -->
+        <div id="step-3" class="step-content">
+            <div class="step-header">
+                <h2><i class="fas fa-file-invoice"></i> Review Your Estimate</h2>
+                <p>Review your selected items and quantities before generating the report</p>
+            </div>
+
+            <div class="review-summary">
+                <h3>Project Summary</h3>
+                <div class="review-grid">
+                    <div class="review-item">
+                        <label>Project Name</label>
+                        <value id="reviewProjectName">-</value>
+                    </div>
+                    <div class="review-item">
+                        <label>Building Type</label>
+                        <value id="reviewBuildingType">-</value>
+                    </div>
+                    <div class="review-item">
+                        <label>Location</label>
+                        <value id="reviewLocation">-</value>
+                    </div>
+                    <div class="review-item">
+                        <label>Building Size</label>
+                        <value id="reviewBuildingSize">-</value>
+                    </div>
+                    <div class="review-item">
+                        <label>Total Items Selected</label>
+                        <value id="summaryItems">0</value>
+                    </div>
+                    <div class="review-item">
+                        <label>Estimated Total</label>
+                        <value id="summaryTotal">Quantity Only</value>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin: 2rem 0; text-align: center;">
+                <label style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="showPrices" onchange="togglePriceInput()">
+                    <span style="font-weight: 600;">Add my own prices for cost estimation</span>
+                </label>
+            </div>
+
+            <!-- Cost Breakdown Chart (appears when prices enabled) -->
+            <div id="costChartContainer" style="display: none; margin: 1.5rem 0; background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h4 style="text-align:center; color:#1a5f2a; margin-bottom:0.5rem;">Cost Breakdown by Category</h4>
+                <canvas id="costPieChart" width="400" height="220"></canvas>
+            </div>
+
+            <div class="estimate-table">
+                <div style="margin-bottom: 0.75rem; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem; color: #166534;">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Enter your unit prices below.</strong> All item totals and the Professional QS Summary will update automatically.
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th class="price-column" style="display:none">Price/Unit (₦)</th>
+                            <th class="price-column" style="display:none">Total (₦)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewTableBody">
+                        <!-- Generated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Professional QS Summary Section -->
+            <div id="qsSummarySection" style="margin-top: 1.5rem; background: #f8faf8; border: 1px solid #d4e8d4; border-radius: 10px; padding: 1.25rem; display: none;">
+                <h4 style="color: #1a5f2a; margin-bottom: 1rem;"><i class="fas fa-calculator"></i> Professional QS Summary</h4>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem;">
+                    <div>
+                        <label style="font-size: 0.82rem; font-weight: 600;">Preliminaries (%)</label>
+                        <input type="number" id="preliminariesPercent" value="10" step="0.5" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem;" onchange="updateQSSummary()">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.82rem; font-weight: 600;">Contingency (%)</label>
+                        <input type="number" id="contingencyPercent" value="5" step="0.5" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem;" onchange="updateQSSummary()">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.82rem; font-weight: 600;">VAT (%)</label>
+                        <input type="number" id="vatPercent" value="7.5" step="0.5" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem;" onchange="updateQSSummary()">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.82rem; font-weight: 600;">Profit / Markup (%)</label>
+                        <input type="number" id="profitPercent" value="10" step="0.5" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem;" onchange="updateQSSummary()">
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.25rem; border-top: 2px solid #1a5f2a; padding-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span>Subtotal (BOQ Items)</span>
+                        <strong id="qsSubtotal">₦0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #555;">
+                        <span>Preliminaries</span>
+                        <span id="qsPreliminaries">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #555;">
+                        <span>Contingency</span>
+                        <span id="qsContingency">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600;">
+                        <span>Subtotal + Prelim + Contingency</span>
+                        <strong id="qsIntermediateTotal">₦0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #555;">
+                        <span>VAT</span>
+                        <span id="qsVAT">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #555;">
+                        <span>Profit / Markup</span>
+                        <span id="qsProfit">₦0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; color: #1a5f2a; border-top: 2px solid #1a5f2a; padding-top: 8px;">
+                        <span>GRAND TOTAL</span>
+                        <span id="qsGrandTotal">₦0</span>
+                    </div>
+                </div>
+                </div> <!-- End of qsSummaryContent -->
+                
+                <!-- Reset Prices Button -->
+                <div style="margin-top: 1rem; text-align: right;">
+                    <button onclick="resetAllPrices()" class="btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;">
+                        <i class="fas fa-undo"></i> Reset All Prices
+                    </button>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-prev" onclick="goToStep(2)">
+                    <i class="fas fa-arrow-left"></i> Back to Items
+                </button>
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <button class="btn-sm" onclick="exportToExcel()" style="padding: 0.7rem 1.2rem; background: #fff; border: 2px solid #1a5f2a; color: #1a5f2a; font-weight: 600;">
+                        <i class="fas fa-file-excel"></i> Export Excel (Free)
+                    </button>
+                    <button class="btn-pay" onclick="showPaymentModal()">
+                        <i class="fas fa-lock"></i> Pay ₦1,000 & Download PDF Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <h2><i class="fas fa-shield-alt"></i> Secure Payment</h2>
+            <p>Complete payment to generate your professional estimate report</p>
+            <div class="modal-price">₦1,000</div>
+            <p style="color: #666; font-size: 0.9rem;">per project</p>
+
+            <ul class="modal-features">
+                <li><i class="fas fa-check-circle"></i> Complete quantity estimate</li>
+                <li><i class="fas fa-check-circle"></i> Professional PDF report</li>
+                <li><i class="fas fa-check-circle"></i> Excel export option</li>
+                <li><i class="fas fa-check-circle"></i> 30-day access to revisions</li>
+                <li><i class="fas fa-check-circle"></i> Nigerian building standards</li>
+            </ul>
+
+            <button class="paystack-btn" onclick="processPayment()">
+                <i class="fas fa-credit-card"></i> Pay with Paystack
+            </button>
+            <button class="btn-sm" onclick="closePaymentModal()" style="margin-top: 1rem; width: 100%;">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Drawing Takeoff Modal (Beta) -->
+    <div class="modal-overlay" id="takeoffModal">
+        <div class="modal" style="max-width: 1100px; width: 95%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 2px solid #1a5f2a;">
+                <h2 style="margin: 0; color: #1a5f2a;"><i class="fas fa-drafting-compass"></i> Drawing Takeoff <span style="font-size: 0.7rem; background: #e8f5e9; padding: 2px 8px; border-radius: 10px; color: #1a5f2a;">BETA</span></h2>
+                <button onclick="closeTakeoffModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666;">&times;</button>
+            </div>
+
+            <div style="flex: 1; display: flex; gap: 1rem; overflow: hidden; margin-top: 1rem;">
+                
+                <!-- Left Panel: Controls -->
+                <div style="width: 280px; border-right: 1px solid #ddd; padding-right: 1rem; overflow-y: auto;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">1. Upload Floor Plan (PDF)</label>
+                        <input type="file" id="pdfUpload" accept="application/pdf" style="width: 100%;">
+                        <button onclick="loadPDF()" class="btn-sm" style="margin-top: 0.5rem; width: 100%;">Load Drawing</button>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">2. Set Scale</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" id="scaleValue" placeholder="e.g. 3" style="flex: 1;">
+                            <span style="white-space: nowrap;">meters =</span>
+                            <input type="number" id="scalePixels" placeholder="e.g. 150" style="flex: 1;">
+                            <span style="white-space: nowrap;">px</span>
+                        </div>
+                        <button onclick="setScale()" class="btn-sm" style="margin-top: 0.5rem; width: 100%;">Apply Scale</button>
+                        <small style="color: #666;">Draw a known length on plan and enter real dimension.</small>
+                    </div>
+
+                    <div>
+                        <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">3. Measurement Tools</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <button onclick="startMeasurement('line')" class="btn-sm" style="text-align: left;"><i class="fas fa-ruler-horizontal"></i> Measure Length (Wall, Beam)</button>
+                            <button onclick="startMeasurement('area')" class="btn-sm" style="text-align: left;"><i class="fas fa-vector-square"></i> Measure Area (Floor, Roof)</button>
+                            <button onclick="startMeasurement('count')" class="btn-sm" style="text-align: left;"><i class="fas fa-mouse-pointer"></i> Count Items (Doors, Windows, Columns)</button>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                <button onclick="saveTakeoffSession()" class="btn-sm" style="flex:1; background:#e0f2fe; color:#0369a1;">Save Session</button>
+                                <button onclick="loadTakeoffSession()" class="btn-sm" style="flex:1; background:#e0f2fe; color:#0369a1;">Load Session</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <label style="font-weight: 600;">Measurements Taken</label>
+                        <div id="measurementsList" style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; padding: 0.5rem; border-radius: 6px; font-size: 0.85rem; background: #fafafa;">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: PDF Viewer + Canvas -->
+                <div style="flex: 1; position: relative; background: #f0f0f0; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+                    <div id="pdfContainer" style="width: 100%; height: 100%; position: relative; overflow: auto;">
+                        <canvas id="pdfCanvas" style="border: 1px solid #999; background: white;"></canvas>
+                        <canvas id="overlayCanvas" style="position: absolute; top: 0; left: 0; pointer-events: none;"></canvas>
+                    </div>
+                    <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,0.9); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; border: 1px solid #ccc;">
+                        Page: <span id="currentPage">1</span> / <span id="totalPages">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding-top: 1rem; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <button onclick="applyMeasurementsToEstimate()" class="btn-next" style="padding: 0.7rem 1.5rem;">
+                        <i class="fas fa-check"></i> Apply to Estimate
+                    </button>
+                </div>
+                <button onclick="closeTakeoffModal()" class="btn-sm">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Why Choose BuildEstimate?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-calculator"></i>
+                <h3>Accurate Calculations</h3>
+                <p>Built on Nigerian building standards with real-world formulas used by professional quantity surveyors</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-toggle-on"></i>
+                <h3>Full Customization</h3>
+                <p>Toggle any item on or off. Choose exactly what you need for your project - no more, no less</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-file-pdf"></i>
+                <h3>Professional Reports</h3>
+                <p>Generate PDF and Excel reports instantly. Share with contractors, banks, or clients</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Cost Control</h3>
+                <p>Add your own prices to get total cost estimates. Compare suppliers and manage budget</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Mobile Friendly</h3>
+                <p>Works on any device. Create estimates on-site from your phone or tablet</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>Local Support</h3>
+                <p>Nigerian-based support team understands local construction practices and materials</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="number">1</div>
+                <h3>Enter Details</h3>
+                <p>Input your building dimensions, type, and location</p>
+            </div>
+            <div class="step-card">
+                <div class="number">2</div>
+                <h3>Select Items</h3>
+                <p>Toggle ON/OFF each material and fitting you need</p>
+            </div>
+            <div class="step-card">
+                <div class="number">3</div>
+                <h3>Add Prices</h3>
+                <p>Optionally input your supplier prices for cost totals</p>
+            </div>
+            <div class="step-card">
+                <div class="number">4</div>
+                <h3>Get Report</h3>
+                <p>Pay ₦1,000 and download your professional estimate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <p>No subscriptions. No hidden fees. Pay per project.</p>
+
+        <div class="pricing-card">
+            <div class="price">₦1,000 <span>per project</span></div>
+            <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> Complete quantity estimate</li>
+                <li><i class="fas fa-check"></i> 200+ building items</li>
+                <li><i class="fas fa-check"></i> PDF report generation</li>
+                <li><i class="fas fa-check"></i> Excel export</li>
+                <li><i class="fas fa-check"></i> Optional price input</li>
+                <li><i class="fas fa-check"></i> 30-day revision access</li>
+                <li><i class="fas fa-check"></i> Nigerian standards</li>
+                <li><i class="fas fa-check"></i> Print-ready format</li>
+            </ul>
+            <button class="hero-btn" onclick="startNewProject()" style="width: 100%; margin-top: 1rem;">
+                Start Your Estimate
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>BuildEstimate Nigeria - Professional Building Materials Estimator</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Built for Nigerian construction professionals and homeowners</p>
+    </footer>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="app.js?v=1"></script>
+</body>
+</html>

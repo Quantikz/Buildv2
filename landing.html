@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildEstimate Nigeria • Professional Building Estimator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f2a;
+            --accent: #34d399;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a5f2a 0%, #166534 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: white;
+            color: #1a5f2a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: #1a5f2a;
+            margin-bottom: 0.5rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: #f0fdf4;
+            color: #1a5f2a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem;
+        }
+        .stats {
+            background: #f8faf8;
+            padding: 60px 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a5f2a;
+        }
+        .footer {
+            background: #1a5f2a;
+            color: white;
+            text-align: center;
+            padding: 3rem 20px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.15); padding: 6px 18px; border-radius: 50px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                <i class="fas fa-check-circle"></i>
+                <span>Trusted by Nigerian contractors &amp; developers</span>
+            </div>
+            
+            <h1>Professional Building<br>Estimates. Made Simple.</h1>
+            <p>Accurate Nigerian-standard quantity and cost estimates with professional QS summaries, drawing takeoff, and full price control.</p>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="index.html" class="btn">
+                    <i class="fas fa-play"></i> 
+                    Launch Estimator
+                </a>
+                <a href="#features" class="btn" style="background: transparent; color: white; border: 2px solid white;">
+                    See Features
+                </a>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">₦1,000 per project • No subscription</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+        <div class="section-header">
+            <h2>Built for Nigerian Construction Professionals</h2>
+            <p style="color: #666; max-width: 500px; margin: 0.5rem auto 0;">Everything you need for fast, accurate, and professional estimates.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+                <h3 style="margin-bottom: 0.75rem;">Professional QS Summary</h3>
+                <p style="color: #555; font-size: 0.95rem;">Automatic calculation of Preliminaries, Contingency, VAT, Profit, and Grand Total — just like a real QS firm.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-drafting-compass"></i></div>
+                <h3 style="margin-bottom: 0.75rem;">Drawing Takeoff (Beta)</h3>
+                <p style="color: #555; font-size: 0.95rem;">Upload PDF floor plans, set scale, measure areas &amp; lengths, and link directly to your BOQ items.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-naira-sign"></i></div>
+                <h3 style="margin-bottom: 0.75rem;">Full Price Control</h3>
+                <p style="color: #555; font-size: 0.95rem;">Enter your own unit prices. All totals and the professional summary update automatically.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-file-export"></i></div>
+                <h3 style="margin-bottom: 0.75rem;">PDF &amp; Excel Export</h3>
+                <p style="color: #555; font-size: 0.95rem;">Generate professional reports with complete QS breakdown ready to share with clients or submit to banks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Trust -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div>
+                <div class="stat-number">140+</div>
+                <div style="color: #555; font-weight: 500;">Nigerian-standard items</div>
+            </div>
+            <div>
+                <div class="stat-number">₦1,000</div>
+                <div style="color: #555; font-weight: 500;">Per project (no subscription)</div>
+            </div>
+            <div>
+                <div class="stat-number">100%</div>
+                <div style="color: #555; font-weight: 500;">Client-side &amp; Private</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center; padding-top: 40px; padding-bottom: 60px;">
+        <h2 style="color: #1a5f2a; margin-bottom: 1rem;">Ready to produce professional estimates?</h2>
+        <a href="index.html" class="btn" style="font-size: 1.1rem; padding: 16px 40px;">
+            <i class="fas fa-rocket"></i> Start Using BuildEstimate Now
+        </a>
+        <p style="margin-top: 1.5rem; color: #666; font-size: 0.9rem;">No signup required • Works offline after first load</p>
+    </section>
+
+    <footer class="footer">
+        <p><strong>BuildEstimate Nigeria</strong> — Professional estimates for Nigerian construction professionals.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Aligned with Nigerian Building Code &amp; QS best practices.</p>
+    </footer>
+</body>
+</html>
